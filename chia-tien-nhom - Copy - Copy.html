@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chia Tiền Nhóm</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/tabler-icons.min.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --border: #e4e2da;
+    --border-hover: #c8c5bb;
+    --text: #1a1a18;
+    --text-muted: #6b6960;
+    --text-hint: #9b9890;
+    --success: #1D9E75;
+    --danger: #E24B4A;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a18;
+      --surface: #242422;
+      --border: #333330;
+      --border-hover: #4a4a46;
+      --text: #f0ede8;
+      --text-muted: #9b9890;
+      --text-hint: #6b6960;
+      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  header h1 { font-size: 17px; font-weight: 600; }
+  header span { font-size: 13px; color: var(--text-muted); }
+
+  .container { max-width: 640px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+
+  .card-title {
+ font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+  }
+.card-title i {
+  font-size: 18px;
+  color: var(--text-muted);
+}
+.card {
+  padding: 1.4rem;
+}
+
+  input, select, textarea {
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input:focus, select:focus { border-color: var(--border-hover); }
+
+  .row { display: flex; gap: 8px; margin-bottom: 10px; align-items: flex-end; }
+  .row .field { flex: 1; }
+  .field label { font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);}
+.field {
+  margin-bottom: 4px;
+}
+
+  .btn {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 9px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text);
+    white-space: nowrap;
+    transition: background 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { background: var(--bg); }
+  .btn-primary {
+    background: var(--text);
+    color: var(--surface);
+    border-color: var(--text);
+    width: 100%;
+    justify-content: center;
+  }
+  .btn-primary:hover { opacity: 0.87; background: var(--text); }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+  .tag button { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 16px; line-height: 1; padding: 0; }
+
+  .members-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+
+  .tabs { display: flex; gap: 4px; margin-bottom: 1rem; }
+  .tab-btn {
+    flex: 1;
+    padding: 8px 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    font-family: inherit;
+    transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .tab-btn.active { background: var(--text); color: var(--surface); border-color: var(--text); }
+
+  .expense-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  
+.expense-item:hover {
+  background: rgba(0,0,0,0.03);
+}
+
+  .avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; flex-shrink: 0;
+  }
+
+  .expense-info { flex: 1; min-width: 0; }
+  .expense-desc { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .expense-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .expense-amount { font-size: 14px; font-weight: 600; flex-shrink: 0; }
+
+  .del-btn {
+ background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-hint);
+  font-size: 17px;
+  padding: 4px;
+  }
+  .del-btn:hover {  background: rgba(226,75,74,0.1);
+  color: #E24B4A; }
+
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1rem; }
+  .stat-card {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+  .stat-val { font-size: 20px; font-weight: 600; }
+
+  .member-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+  }
+  .member-row:last-child { border-bottom: none; }
+
+  .debt-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 0; border-bottom: 1px solid var(--border);
+  }
+  .debt-row:last-child { border-bottom: none; }
+
+  .pill {
+    font-size: 12px; font-weight: 500;
+    padding: 3px 10px; border-radius: 99px;
+    display: inline-block;
+  }
+  .pill-success { background: #e1f5ee; color: #0f6e56; }
+  .pill-danger { background: #fcebeb; color: #a32d2d; }
+  @media (prefers-color-scheme: dark) {
+    .pill-success { background: #04342c; color: #5DCAA5; }
+    .pill-danger { background: #501313; color: #f09595; }
+  }
+
+  .empty {
+    text-align: center; padding: 2rem 0;
+    color: var(--text-muted); font-size: 14px;
+  }
+  .empty i { font-size: 32px; display: block; margin-bottom: 8px; }
+
+  .cb-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; cursor: pointer;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    background: var(--bg);
+  }
+  .cb-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  .cb-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+  .month-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .month-row i { color: var(--text-muted); font-size: 17px; }
+  .month-row select { flex: 1; }
+
+  .history-note { font-size: 12px; color: var(--text-hint); text-align: center; margin-top: 6px; }
+
+  @media (max-width: 480px) {
+    .row { flex-direction: column; }
+    .stat-val { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <i class="ti ti-receipt" style="font-size:22px"></i>
+  <div>
+    <h1>Sao kê</h1>
+    <span id="header-sub">0 chi tiêu</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Members -->
+  <div class="card">
+    <div class="card-title"><i class="ti ti-users"></i> Thành viên nhóm</div>
+    <div class="members-wrap" id="members-wrap"></div>
+    <div class="row" style="margin-bottom:0">
+      <input type="text" id="new-member" placeholder="Nhập tên thành viên..." />
+      <button class="btn" onclick="addMember()" style="flex-shrink:0"><i class="ti ti-user-plus"></i> Thêm</button>
+    </div>
+  </div>
+
+  <!-- Add Expense -->
+  <div class="card">
+    <div class="card-title"><i class="ti ti-plus"></i> Thêm chi tiêu</div>
+    <div class="row">
+      <div class="field">
+        <label>Mô tả</label>
+        <input type="text" id="exp-desc" placeholder="Bữa tối, Xăng, Cafe..." />
+      </div>
+      <div class="field" style="max-width:160px">
+        <label>Số tiền (nghìn VND)</label>
+        <input type="number" id="exp-amount" placeholder="vd: 150" min="0" />
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Người trả</label>
+        <select id="exp-payer"><option value="">-- Chọn người trả --</option></select>
+      </div>
+      <div class="field" style="max-width:200px">
+  	<label>Thời gian (dd/mm/yyyy)</label>
+        <div style="display:flex;gap:4px;align-items:center">
+          <input type="text" id="exp-month" placeholder="Không bắt buộc" maxlength="10" style="flex:1" />
+          <input type="date" id="exp-month-picker" style="position:absolute;opacity:0;width:0;height:0;pointer-events:none" />
+          <button 
+  type="button" 
+  onclick="document.getElementById('exp-month-picker').showPicker()" 
+  title="Chọn từ lịch"
+  style="
+    width:38px;
+    height:38px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:8px;
+    cursor:pointer;
+  "
+>
+  <i class="ti ti-calendar" style="font-size:18px;color:var(--text-muted);"></i>
+</button>
+        </div>
+      </div>
+    </div>
+    <div style="margin-bottom:8px">
+      <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:6px">Chia cho những ai</label>
+      <div class="cb-wrap" id="split-members"></div>
+    </div>
+    <button class="btn btn-primary" onclick="addExpense()"><i class="ti ti-plus"></i> Thêm chi tiêu</button>
+  </div>
+
+  <!-- Main panel -->
+  <div class="card">
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-list" onclick="switchTab('list')"><i class="ti ti-list"></i> Danh sách</button>
+      <button class="tab-btn" id="tab-summary" onclick="switchTab('summary')"><i class="ti ti-chart-pie"></i> Tổng kết</button>
+      <button class="tab-btn" id="tab-debt" onclick="switchTab('debt')"><i class="ti ti-arrows-exchange"></i> Công nợ</button>
+    </div>
+
+    <!-- List view -->
+    <div id="view-list">
+      <div class="month-row">
+        <i class="ti ti-calendar"></i>
+        <select id="filter-month" onchange="render()">
+          <option value="">Tất cả</option>
+        </select>
+        <button class="btn" onclick="exportCSV()" title="Xuất CSV" style="padding:8px 10px;flex-shrink:0"><i class="ti ti-download"></i></button>
+      </div>
+      <div id="expenses-list"></div>
+    </div>
+
+    <!-- Summary view -->
+    <div id="view-summary" style="display:none">
+      <div class="month-row">
+        <i class="ti ti-calendar"></i>
+        <select id="filter-month2" onchange="render()">
+          <option value="">Tất cả</option>
+        </select>
+      </div>
+      <div class="stat-grid" id="stats-cards"></div>
+      <div id="member-summary"></div>
+    </div>
+
+    <!-- Debt view -->
+    <div id="view-debt" style="display:none">
+      <div class="month-row">
+        <i class="ti ti-calendar"></i>
+        <select id="filter-month3" onchange="render()">
+          <option value="">Tất cả</option>
+        </select>
+      </div>
+      <div id="debt-list"></div>
+    </div>
+  </div>
+ 
+  <p class="history-note"><i class="ti ti-lock" style="font-size:12px"></i> Dữ liệu lưu ngay trên trình duyệt của bạn (localStorage)</p>
+</div>
+
+<script>
+const COLORS = ['#378ADD','#1D9E75','#D85A30','#D4537E','#BA7517','#7F77DD','#639922','#E24B4A'];
+let members = JSON.parse(localStorage.getItem('ctm_members') || '["An","Bình","Chi"]');
+let expenses = JSON.parse(localStorage.getItem('ctm_expenses') || '[]');
+
+function save() {
+  localStorage.setItem('ctm_members', JSON.stringify(members));
+  localStorage.setItem('ctm_expenses', JSON.stringify(expenses));
+}
+
+function fmt(n) {
+  return Math.round(n).toLocaleString('vi-VN') + '₫';
+}
+function fmtK(n) { return Math.round(n) + 'k'; }
+function initials(name) { return name.trim().split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2); }
+function colorOf(name) { const i = members.indexOf(name); return COLORS[(i < 0 ? 0 : i) % COLORS.length]; }
+
+function hex2rgb(hex) {
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  return `${r},${g},${b}`;
+}
+
+function getMonths() {
+  return [...new Set(expenses.map(e => e.month))].sort();
+}
+
+function parseDate(str) {
+  str = (str||'').trim();
+  const parts = str.split('/');
+  if (parts.length !== 3) return null;
+  const [d, m, y] = parts.map(Number);
+  if (!d || !m || !y || d < 1 || d > 31 || m < 1 || m > 12 || y < 2000 || y > 2100) return null;
+  return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+
+function autoFormatDate(inp) {
+  let v = inp.value.replace(/[^\d]/g,'');
+  if (v.length > 2) v = v.slice(0,2) + '/' + v.slice(2);
+  if (v.length > 5) v = v.slice(0,5) + '/' + v.slice(5);
+  if (v.length > 10) v = v.slice(0,10);
+  inp.value = v;
+}
+
+function getMonths() {
+  return [...new Set(expenses.filter(e=>e.month).map(e => e.month.slice(0,7)))].sort();
+}
+
+function getFilterVal(id) { return (document.getElementById(id)||{}).value || ''; }
+
+function filteredExpenses(month) {
+  return month ? expenses.filter(e => e.month && e.month.slice(0,7) === month) : expenses;
+}
+
+function fmtDate(dateStr) {
+  if (!dateStr) return '';
+  const [y, m, d] = dateStr.split('-');
+  return `${parseInt(d)}/${parseInt(m)}/${y}`;
+}
+
+function updateMonthSelects() {
+  const months = getMonths();
+  const opts = '<option value="">Tất cả</option>' + months.map(m => {
+    const [y, mo] = m.split('-');
+    return `<option value="${m}">Tháng ${parseInt(mo)}/${y}</option>`;
+  }).join('');
+  ['filter-month','filter-month2','filter-month3'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const prev = el.value;
+    el.innerHTML = opts;
+    if (months.includes(prev)) el.value = prev;
+  });
+}
+
+function renderMembersUI() {
+  document.getElementById('members-wrap').innerHTML = members.map((m, i) => {
+    const col = COLORS[i % COLORS.length];
+    return `<span class="tag" style="border-color:${col}55">
+      <span style="width:14px;height:14px;border-radius:50%;background:${col};display:inline-block"></span>
+      ${m}
+      <button onclick="removeMember(${i})" aria-label="Xóa ${m}">×</button>
+    </span>`;
+  }).join('');
+
+  const payer = document.getElementById('exp-payer');
+  const prev = payer.value;
+  payer.innerHTML = '<option value="">-- Chọn người trả --</option>' + members.map(m => `<option${m===prev?' selected':''}>${m}</option>`).join('');
+
+  document.getElementById('split-members').innerHTML = members.map((m, i) => {
+    const col = COLORS[i % COLORS.length];
+    return `<label class="cb-label">
+      <input type="checkbox" value="${m}" checked />
+      <span class="cb-dot" style="background:${col}"></span>${m}
+    </label>`;
+  }).join('');
+}
+
+function addMember() {
+  const inp = document.getElementById('new-member');
+  const name = inp.value.trim();
+  if (!name || members.includes(name)) { inp.focus(); return; }
+  members.push(name);
+  inp.value = '';
+  save();
+  renderMembersUI();
+  render();
+}
+
+function removeMember(i) {
+  if (!confirm(`Xóa "${members[i]}" khỏi nhóm?`)) return;
+  members.splice(i, 1);
+  save();
+  renderMembersUI();
+  render();
+}
+
+function addExpense() {
+  const desc = document.getElementById('exp-desc').value.trim();
+  const amount = parseFloat(document.getElementById('exp-amount').value);
+  const payer = document.getElementById('exp-payer').value;
+  const rawDate = document.getElementById('exp-month').value.trim();
+  const checks = [...document.querySelectorAll('#split-members input:checked')].map(c => c.value);
+
+  if (!desc) { alert('Vui lòng nhập mô tả!'); return; }
+  if (!amount || amount <= 0) { alert('Vui lòng nhập số tiền hợp lệ!'); return; }
+  if (!payer) { alert('Vui lòng chọn người trả!'); return; }
+  const month = rawDate ? parseDate(rawDate) : null;
+  if (rawDate && !month) { alert('Ngày không hợp lệ!\nVui lòng nhập đúng định dạng dd/mm/yyyy\nVí dụ: 06/05/2026'); return; }
+  if (checks.length === 0) { alert('Vui lòng chọn ít nhất 1 người để chia!'); return; }
+
+  expenses.push({ id: Date.now(), desc, amount: amount * 1000, payer, month, splitWith: checks });
+  document.getElementById('exp-desc').value = '';
+  document.getElementById('exp-amount').value = '';
+  document.getElementById('exp-month').value = '';
+  save();
+  updateMonthSelects();
+  render();
+}
+
+function removeExpense(id) {
+  if (!confirm('Xóa chi tiêu này?')) return;
+  expenses = expenses.filter(e => e.id !== id);
+  save();
+  updateMonthSelects();
+  render();
+}
+
+function renderList() {
+  const month = getFilterVal('filter-month');
+  const exps = filteredExpenses(month);
+  document.getElementById('header-sub').textContent = `${expenses.length} chi tiêu`;
+
+  const el = document.getElementById('expenses-list');
+  if (!exps.length) {
+    el.innerHTML = '<div class="empty"><i class="ti ti-receipt-off"></i>Chưa có chi tiêu nào</div>'; return;
+  }
+  el.innerHTML = [...exps].reverse().map(e => {
+    const col = colorOf(e.payer);
+    const shareStr = e.splitWith.join(', ');
+    return `<div class="expense-item">
+      <div class="avatar" style="background:rgba(${hex2rgb(col)},0.15);color:${col}">${initials(e.payer)}</div>
+      <div class="expense-info">
+        <div class="expense-desc">${e.desc}</div>
+        <div class="expense-meta">${e.payer} trả · ${shareStr}${e.month ? ' · ' + fmtDate(e.month) : ''}</div>
+      </div>
+      <span class="expense-amount">${fmt(e.amount)}</span>
+      <button class="del-btn" onclick="removeExpense(${e.id})"  
+ style="color:white;background:#E24B4A;border:none;padding:6px 10px;border-radius:6px;cursor:pointer">
+ 🗑 Xóa
+</button>
+    </div>`;
+  }).join('');
+}
+function calcDebtMatrix(month) {
+  const exps = filteredExpenses(month);
+  const matrix = {};
+
+  // init
+  members.forEach(a => {
+    matrix[a] = {};
+    members.forEach(b => {
+      if (a !== b) matrix[a][b] = 0;
+    });
+  });
+
+  // build raw debts
+  exps.forEach(e => {
+    const share = e.amount / e.splitWith.length;
+
+    e.splitWith.forEach(p => {
+      if (p !== e.payer) {
+        matrix[p][e.payer] += share;
+      }
+    });
+  });
+
+  // 🔥 QUAN TRỌNG: TRIỆT TIÊU NỢ 2 CHIỀU
+  members.forEach(a => {
+    members.forEach(b => {
+      if (a !== b) {
+        const m = Math.min(matrix[a][b], matrix[b][a]);
+        if (m > 0) {
+          matrix[a][b] -= m;
+          matrix[b][a] -= m;
+        }
+      }
+    });
+  });
+
+  return matrix;
+}
+
+function renderSummary() {
+  const month = getFilterVal('filter-month2');
+  const exps = filteredExpenses(month);
+  const total = exps.reduce((s, e) => s + e.amount, 0);
+  const avg = members.length ? total / members.length : 0;
+  const bal = calcDebtMatrix(month);
+
+  document.getElementById('stats-cards').innerHTML = `
+    <div class="stat-card"><div class="stat-label">Tổng chi tiêu</div><div class="stat-val">${fmt(total)}</div></div>
+    <div class="stat-card"><div class="stat-label">Bình quân / người</div><div class="stat-val">${fmt(avg)}</div></div>
+  `;
+
+  document.getElementById('member-summary').innerHTML = members.map(m => {
+    const paid = exps.filter(e => e.payer === m).reduce((s, e) => s + e.amount, 0);
+    const should = exps.filter(e => e.splitWith.includes(m)).reduce((s, e) => s + e.amount / e.splitWith.length, 0);
+    const net = bal[m] || 0;
+    const col = colorOf(m);
+    return `<div class="member-row">
+      <div class="avatar" style="background:rgba(${hex2rgb(col)},0.15);color:${col}">${initials(m)}</div>
+      <div style="flex:1">
+        <div style="font-size:14px;font-weight:500">${m}</div>
+        <div style="font-size:12px;color:var(--text-muted)">Đã trả ${fmt(paid)} · Cần trả ${fmt(should)}</div>
+      </div>
+      <span class="pill ${net >= 0 ? 'pill-success' : 'pill-danger'}">${net >= 0 ? '+' : ''}${fmt(net)}</span>
+    </div>`;
+  }).join('');
+}
+
+function settleDebts(bal) {
+  // Build working copies: debtors (owe money, negative balance) and creditors (should receive, positive)
+  const debtors  = Object.entries(bal).filter(([,v]) => v < -0.5).map(([name,v]) => ({ name, amt: -v }));
+  const creditors = Object.entries(bal).filter(([,v]) => v >  0.5).map(([name,v]) => ({ name, amt:  v }));
+  const debts = [];
+  let i = 0, j = 0;
+  while (i < debtors.length && j < creditors.length) {
+    const t = Math.min(debtors[i].amt, creditors[j].amt);
+    if (t > 0.5) debts.push({ debtor: debtors[i].name, creditor: creditors[j].name, amt: t });
+    debtors[i].amt  -= t;
+    creditors[j].amt -= t;
+    if (debtors[i].amt  < 0.5) i++;
+    if (creditors[j].amt < 0.5) j++;
+  }
+  return debts;
+}
+function renderDebt() {
+  const month = getFilterVal('filter-month3');
+  const matrix = calcDebtMatrix(month);
+
+  let html = `<div style="overflow:auto">
+  <table style="border-collapse:collapse;width:100%;font-size:13px;text-align:center">
+    
+    <tr>
+      <th style="border:1px solid var(--border);padding:8px">Chủ nợ \\ Người nợ</th>
+      ${members.map(m => `
+        <th style="border:1px solid var(--border);padding:8px">
+          <span style="color:${colorOf(m)}">${m}</span>
+        </th>`).join('')}
+    </tr>`;
+
+  members.forEach(creditor => {
+    html += `<tr>
+      <td style="border:1px solid var(--border);padding:8px;font-weight:600;color:${colorOf(creditor)}">
+        ${creditor}
+      </td>
+      
+      ${members.map(debtor => {
+        if (creditor === debtor) {
+          return `<td style="border:1px solid var(--border);background:var(--bg)">-</td>`;
+        }
+
+        const val = matrix[debtor][creditor];
+
+        if (val > 0) {
+          return `<td 
+            style="border:1px solid var(--border);cursor:pointer"
+            title="${debtor} nợ ${creditor} ${fmt(val)}"
+          >
+            <span style="
+              color:var(--danger);
+              font-weight:600;
+              background:rgba(226,75,74,0.1);
+              padding:3px 6px;
+              border-radius:6px;
+              display:inline-block
+            ">
+              ${fmt(val)}
+            </span>
+          </td>`;
+        }
+
+        return `<td style="border:1px solid var(--border);color:var(--text-hint)">•</td>`;
+      }).join('')}
+    </tr>`;
+  });
+
+  html += `</table></div>`;
+
+  document.getElementById('debt-list').innerHTML = html;
+}
+function render() {
+  renderList();
+  renderSummary();
+  renderDebt();
+}
+
+function switchTab(t) {
+  ['list','summary','debt'].forEach(id => {
+    document.getElementById('view-' + id).style.display = id === t ? 'block' : 'none';
+    document.getElementById('tab-' + id).className = 'tab-btn' + (id === t ? ' active' : '');
+  });
+  render();
+}
+
+function exportCSV() {
+  const month = getFilterVal('filter-month');
+  const exps = filteredExpenses(month);
+  if (!exps.length) { alert('Không có dữ liệu để xuất!'); return; }
+  const rows = [['Mô tả','Số tiền (VND)','Người trả','Chia cho','Ngày']];
+  exps.forEach(e => rows.push([e.desc, e.amount, e.payer, e.splitWith.join(' & '), fmtDate(e.month)]));
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(csv);
+  a.download = `chi-tieu-${month || 'tat-ca'}.csv`;
+  a.click();
+}
+
+document.getElementById('new-member').addEventListener('keydown', e => { if (e.key === 'Enter') addMember(); });
+document.getElementById('exp-desc').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('exp-amount').focus(); });
+
+// Wire up calendar picker → text input sync
+(function() {
+  const txt = document.getElementById('exp-month');
+  const picker = document.getElementById('exp-month-picker');
+  txt.addEventListener('input', function(){ autoFormatDate(this); });
+  picker.addEventListener('change', function() {
+    if (!this.value) return;
+    const [y, m, d] = this.value.split('-');
+    txt.value = `${d}/${m}/${y}`;
+  });
+})();
+
+renderMembersUI();
+updateMonthSelects();
+render();
+</script>
+</body>
+</html>
